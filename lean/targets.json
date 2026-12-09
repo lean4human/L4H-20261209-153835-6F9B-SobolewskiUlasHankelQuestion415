@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-153835-6F9B-SobolewskiUlasHankelQuestion415",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $s(j)$ be the number of ones in the binary expansion of $j$. For $m\\ge 1$, define the Hankel determinant\n$$\nH(m,1)=\\det\\bigl[s(i+j)\\bigr]_{0\\le i,j<m}.\n$$\nFor every positive integer $k$, is the sequence $a_k(n)=H(n+1,1)\\bmod 2^k$, indexed by $n\\ge 0$, 2-automatic?\n\nEquivalently, is its 2-kernel\n$$\n\\bigl\\{(a_k(2^e n+r))_{n\\ge 0}\\mid e\\ge 0,\\ 0\\le r<2^e\\bigr\\}\n$$\nfinite for every $k\\ge 1$?",
+          "title": "Sobolewski–Ulas Question 4.15 on 2-automaticity of binary digit-sum Hankel determinants modulo powers of two",
+          "value": "An affirmative answer would extend the parity result to a finite-state description of the Hankel determinant residues for every power of two."
+        },
+        "zh": {
+          "statement": "设 $s(j)$ 为 $j$ 的二进制展开中 1 的个数。对 $m\\ge 1$，定义 Hankel 行列式\n$$\nH(m,1)=\\det\\bigl[s(i+j)\\bigr]_{0\\le i,j<m}.\n$$\n对每个正整数 $k$，以 $n\\ge 0$ 为指标的序列 $a_k(n)=H(n+1,1)\\bmod 2^k$ 是否为 2-自动序列？\n\n等价地，对每个 $k\\ge 1$，该序列的 2-核\n$$\n\\bigl\\{(a_k(2^e n+r))_{n\\ge 0}\\mid e\\ge 0,\\ 0\\le r<2^e\\bigr\\}\n$$\n是否为有限集？",
+          "title": "二进制数位和 Hankel 行列式模 2 的幂的 2-自动性（Sobolewski–Ulas 问题 4.15）",
+          "value": "肯定回答将把已知的奇偶性结论推广到每个 2 的幂，给出对应 Hankel 行列式余数序列的有限自动机描述。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bartosz Sobolewski",
+          "Maciej Ulas"
+        ],
+        "locator": "§4.6, Question 4.15, p. 25, with experimental evidence on p. 26.",
+        "path": "README.md",
+        "prior_credit": "Sobolewski and Ulas prove $H(m,1)\\equiv m+1\\pmod 2$ for $m\\ge 1$ in Corollary 4.14. Thus $a_1(n)=n\\bmod 2$ is 2-automatic. On p. 26 they report experimental evidence for $k=2$ and $k=3$, with 12 and 83 states respectively.",
+        "revision": "40f791e07f7525841c086d3a2c0c757ccd73dce8",
+        "sha256": "82f754fbbae7d662139329872dac6802605071c220dd263f7f168d7b41c2a2f5"
+      },
+      "state": "preparing",
+      "target_digest": "cbd554635da70e14b73334127eb9845cfe21a82da4244a9361c92232cbd826ff"
+    }
+  }
 }
