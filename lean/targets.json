@@ -24,6 +24,30 @@
           "value": "肯定回答将把已知的奇偶性结论推广到每个 2 的幂，给出对应 Hankel 行列式余数序列的有限自动机描述。"
         }
       },
+      "review": {
+        "boundary_cases": "The sequence starts with the determinant of order one. The exponent k starts at one. At e = 0 only r = 0 is permitted and yields the full sequence.",
+        "correspondence": {
+          "conclusion": "The finite two-kernel condition tests all binary dilations and admissible offsets of the sequence for each exponent.",
+          "correspondence": "For each k, integer remainder selects a finite alphabet with one representative per residue. The standard finite-kernel characterization applies to that sequence.",
+          "definitions": "Section 1.1, page 3 defines the weighted binary digit sum and Hankel determinant. Specializing at t = 1 gives the ordinary digit sum and an integer matrix.",
+          "hypotheses": "The paper takes k to be a positive integer and indexes the sequence by natural n starting from zero. The determinant order is n + 1.",
+          "reviewer": "site-review-xv7LeuTSOr-qLDC_Ambxh3A--ZjD62fUN19pZAsAQIU",
+          "scope": "Question 4.15 fixes t = 1 and covers all positive k. Corollary 4.14 resolves k = 1 and the following paragraph reports experiments for k = 2 and k = 3.",
+          "source_statement": "Section 4.6, Question 4.15, page 25 asks whether the sequence of ordinary binary digit-sum Hankel determinants of order n + 1 reduced modulo 2 raised to k is 2-automatic for every positive k."
+        },
+        "dependencies": "Mathlib supplies digits, integer arithmetic, determinants and finite sets. The finite-kernel characterization establishes the mathematical correspondence.",
+        "domains": "Natural indices include zero. Both axes use Fin m. The determinant is integral and the residue alphabet for each exponent is finite.",
+        "evidence": {
+          "audit_sha256": "1db82ad09462883a19c1d450ed4698a5420a43e1cdc1252909d794ce0ebf9f6e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e494d50caa1960686ace68cf5f161f1aa59ea7d994850a1075574f6b8676e8f0"
+        },
+        "nonvacuity": "Every positive exponent gives a well-defined sequence on all natural indices. Its kernel contains the original sequence by taking both e and r equal to zero.",
+        "preparer": "site-publication-40f791e07f7525841c086d3a2c0c757ccd73dce8",
+        "reviewer": "site-review-xv7LeuTSOr-qLDC_Ambxh3A--ZjD62fUN19pZAsAQIU",
+        "source_sha256": "82f754fbbae7d662139329872dac6802605071c220dd263f7f168d7b41c2a2f5",
+        "target_digest": "cbd554635da70e14b73334127eb9845cfe21a82da4244a9361c92232cbd826ff"
+      },
       "source": {
         "authors": [
           "Bartosz Sobolewski",
@@ -35,7 +59,7 @@
         "revision": "40f791e07f7525841c086d3a2c0c757ccd73dce8",
         "sha256": "82f754fbbae7d662139329872dac6802605071c220dd263f7f168d7b41c2a2f5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cbd554635da70e14b73334127eb9845cfe21a82da4244a9361c92232cbd826ff"
     }
   }
