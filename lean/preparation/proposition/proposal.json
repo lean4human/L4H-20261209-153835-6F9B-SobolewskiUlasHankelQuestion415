@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $s(j)$ be the number of ones in the binary expansion of $j$.",
+      "id": "binary-digit-sum",
+      "lean_fragment": "def sobolewskiUlasBinaryDigitSum (n : ℕ) : ℕ :=\n  (Nat.digits 2 n).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $m\\ge 1$, define the Hankel determinant\n$$\nH(m,1)=\\det\\bigl[s(i+j)\\bigr]_{0\\le i,j<m}.\n$$",
+      "id": "hankel-determinant",
+      "lean_fragment": "noncomputable def sobolewskiUlasBinaryHankelDet (m : ℕ) : ℤ :=\n  Matrix.det\n    ((fun i j => (sobolewskiUlasBinaryDigitSum (i.val + j.val) : ℤ)) :\n      Matrix (Fin m) (Fin m) ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The indices $e,r,j,n$ are nonnegative integers and $k,m$ are positive integers. Take the determinant over $\\mathbb Z$ and use residues in $\\{0,\\ldots,2^k-1\\}$.",
+      "id": "indices-and-remainders",
+      "lean_fragment": "sobolewskiUlasBinaryHankelDet (n + 1) % ((2 : ℤ) ^ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $k$, is the sequence $a_k(n)=H(n+1,1)\\bmod 2^k$, indexed by $n\\ge 0$, 2-automatic?",
+      "id": "automaticity-for-every-power-of-two",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 1 ≤ k →\n    sobolewskiUlasHasFiniteTwoKernel\n      (fun n => sobolewskiUlasBinaryHankelDet (n + 1) % ((2 : ℤ) ^ k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, is its 2-kernel\n$$\n\\bigl\\{(a_k(2^e n+r))_{n\\ge 0}\\mid e\\ge 0,\\ 0\\le r<2^e\\bigr\\}\n$$\nfinite for every $k\\ge 1$?",
+      "id": "finite-two-kernel",
+      "lean_fragment": "def sobolewskiUlasHasFiniteTwoKernel (a : ℕ → ℤ) : Prop :=\n  Set.Finite {b : ℕ → ℤ | ∃ e r : ℕ, r < 2 ^ e ∧ b = (fun n => a (2 ^ e * n + r))}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-40f791e07f7525841c086d3a2c0c757ccd73dce8",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target specifies the order $n+1$ integer Hankel determinant of the ordinary binary digit sum and finite 2-kernel of its residues modulo $2^k$ for every positive $k$.",
+      "credit": "Bartosz Sobolewski and Maciej Ulas posed Question 4.15 in arXiv:2607.09376v1, Section 4.6, page 25. Their Corollary 4.14 settles $k=1$. Page 26 reports experiments for $k=2,3$.",
+      "motivation": "An affirmative answer would extend the known parity result to a finite-state description of the residues for every positive power of two.",
+      "statement": "Let $s(j)$ be the number of ones in the binary expansion of $j$. For $m\\ge 1$, define the Hankel determinant\n$$\nH(m,1)=\\det\\bigl[s(i+j)\\bigr]_{0\\le i,j<m}.\n$$\nFor every positive integer $k$, is the sequence $a_k(n)=H(n+1,1)\\bmod 2^k$, indexed by $n\\ge 0$, 2-automatic?\n\nEquivalently, is its 2-kernel\n$$\n\\bigl\\{(a_k(2^e n+r))_{n\\ge 0}\\mid e\\ge 0,\\ 0\\le r<2^e\\bigr\\}\n$$\nfinite for every $k\\ge 1$?",
+      "title": "Sobolewski–Ulas Question 4.15 on 2-automaticity of binary digit-sum Hankel determinants modulo powers of two"
+    },
+    "zh": {
+      "contribution": "Lean 固定普通二进制数位和、$n+1$ 阶整数 Hankel 行列式与模 $2^k$ 的余数，并要求每个正整数 $k$ 对应的 2-核有限。",
+      "credit": "Bartosz Sobolewski 与 Maciej Ulas 在 arXiv:2607.09376v1 第 4.6 节第 25 页提出问题 4.15。推论 4.14 解决 $k=1$。第 26 页报告 $k=2,3$ 的计算实验。",
+      "motivation": "肯定回答将把已知的奇偶性结果推广为每个以 2 的正整数次幂为模数的余数序列的有限自动机描述。",
+      "statement": "设 $s(j)$ 为 $j$ 的二进制展开中 1 的个数。对 $m\\ge 1$，定义 Hankel 行列式\n$$\nH(m,1)=\\det\\bigl[s(i+j)\\bigr]_{0\\le i,j<m}.\n$$\n对每个正整数 $k$，以 $n\\ge 0$ 为指标的序列 $a_k(n)=H(n+1,1)\\bmod 2^k$ 是否为 2-自动序列？\n\n等价地，对每个 $k\\ge 1$，该序列的 2-核\n$$\n\\bigl\\{(a_k(2^e n+r))_{n\\ge 0}\\mid e\\ge 0,\\ 0\\le r<2^e\\bigr\\}\n$$\n是否为有限集？",
+      "title": "二进制数位和 Hankel 行列式模 2 的幂的 2-自动性（Sobolewski–Ulas 问题 4.15）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-153835-6F9B-SobolewskiUlasHankelQuestion415",
+  "review_scope": {
+    "boundary_cases": "The sequence starts with the determinant of order one. The exponent k starts at one. At e = 0 only r = 0 is permitted and yields the full sequence.",
+    "correspondence": {
+      "conclusion": "The finite two-kernel condition tests all binary dilations and admissible offsets of the sequence for each exponent.",
+      "correspondence": "For each k, integer remainder selects a finite alphabet with one representative per residue. The standard finite-kernel characterization applies to that sequence.",
+      "definitions": "Section 1.1, page 3 defines the weighted binary digit sum and Hankel determinant. Specializing at t = 1 gives the ordinary digit sum and an integer matrix.",
+      "hypotheses": "The paper takes k to be a positive integer and indexes the sequence by natural n starting from zero. The determinant order is n + 1.",
+      "reviewer": "site-review-xv7LeuTSOr-qLDC_Ambxh3A--ZjD62fUN19pZAsAQIU",
+      "scope": "Question 4.15 fixes t = 1 and covers all positive k. Corollary 4.14 resolves k = 1 and the following paragraph reports experiments for k = 2 and k = 3.",
+      "source_statement": "Section 4.6, Question 4.15, page 25 asks whether the sequence of ordinary binary digit-sum Hankel determinants of order n + 1 reduced modulo 2 raised to k is 2-automatic for every positive k."
+    },
+    "dependencies": "Mathlib supplies digits, integer arithmetic, determinants and finite sets. The finite-kernel characterization establishes the mathematical correspondence.",
+    "domains": "Natural indices include zero. Both axes use Fin m. The determinant is integral and the residue alphabet for each exponent is finite.",
+    "nonvacuity": "Every positive exponent gives a well-defined sequence on all natural indices. Its kernel contains the original sequence by taking both e and r equal to zero.",
+    "preparer": "site-publication-40f791e07f7525841c086d3a2c0c757ccd73dce8",
+    "reviewer": "site-review-xv7LeuTSOr-qLDC_Ambxh3A--ZjD62fUN19pZAsAQIU",
+    "source_sha256": "82f754fbbae7d662139329872dac6802605071c220dd263f7f168d7b41c2a2f5",
+    "target_digest": "cbd554635da70e14b73334127eb9845cfe21a82da4244a9361c92232cbd826ff"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bartosz Sobolewski",
+      "Maciej Ulas"
+    ],
+    "locator": "§4.6, Question 4.15, p. 25, with experimental evidence on p. 26.",
+    "path": "README.md",
+    "prior_credit": "Sobolewski and Ulas prove $H(m,1)\\equiv m+1\\pmod 2$ for $m\\ge 1$ in Corollary 4.14. Thus $a_1(n)=n\\bmod 2$ is 2-automatic. On p. 26 they report experimental evidence for $k=2$ and $k=3$, with 12 and 83 states respectively.",
+    "revision": "40f791e07f7525841c086d3a2c0c757ccd73dce8",
+    "sha256": "82f754fbbae7d662139329872dac6802605071c220dd263f7f168d7b41c2a2f5"
+  },
+  "source_digest": "82f754fbbae7d662139329872dac6802605071c220dd263f7f168d7b41c2a2f5",
+  "sources": {
+    "README.md": {
+      "sha256": "82f754fbbae7d662139329872dac6802605071c220dd263f7f168d7b41c2a2f5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The number of ones in the binary expansion of a natural number. -/\ndef sobolewskiUlasBinaryDigitSum (n : ℕ) : ℕ :=\n  (Nat.digits 2 n).sum\n\n/-- The integer Hankel determinant H(m, 1) of the binary digit-sum sequence. -/\nnoncomputable def sobolewskiUlasBinaryHankelDet (m : ℕ) : ℤ :=\n  Matrix.det\n    ((fun i j => (sobolewskiUlasBinaryDigitSum (i.val + j.val) : ℤ)) :\n      Matrix (Fin m) (Fin m) ℤ)\n\n/-- A finite 2-kernel is the standard characterization of 2-automaticity. -/\ndef sobolewskiUlasHasFiniteTwoKernel (a : ℕ → ℤ) : Prop :=\n  Set.Finite {b : ℕ → ℤ | ∃ e r : ℕ, r < 2 ^ e ∧ b = (fun n => a (2 ^ e * n + r))}\n\n/-- Sobolewski–Ulas, arXiv:2607.09376v1, Question 4.15. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 1 ≤ k →\n    sobolewskiUlasHasFiniteTwoKernel\n      (fun n => sobolewskiUlasBinaryHankelDet (n + 1) % ((2 : ℤ) ^ k))\n",
+    "state": "preparing",
+    "target_digest": "cbd554635da70e14b73334127eb9845cfe21a82da4244a9361c92232cbd826ff"
+  },
+  "target_id": "proposition"
+}
