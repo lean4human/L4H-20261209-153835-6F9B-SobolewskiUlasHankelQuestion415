@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At argument zero the sum is zero, including with the empty-list convention for its digits.",
+      "clause": "binary-digit-sum",
+      "conclusion": "The digit sum supplies the entry of every matrix in the target, with the value coerced to an integer.",
+      "definitions": "Summing the base-two digits counts the ones, since each digit is zero or one. This is S(j, 1) in the paper.",
+      "dependencies": "Mathlib supplies Nat.digits and natural-number list summation. Digit order has no effect on this sum.",
+      "hypotheses": "The argument is a natural number. Each binary place receives weight one at the specified parameter.",
+      "nonvacuity": "The digit function is total and takes values at zero and one, which can both occur as matrix entry indices.",
+      "quantifiers": "The digit function is defined at every natural argument, including the matrix entry index i + j = 0.",
+      "scope_and_credit": "This is the specialization at t = 1 of the weighted digit sum defined by Sobolewski and Ulas in Section 1.1, page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order one gives the one-by-one determinant with entry s(0). The sequence begins at that order.",
+      "clause": "hankel-determinant",
+      "conclusion": "Matrix.det evaluates the entire integer Hankel determinant and supplies it to the outer remainder operation.",
+      "definitions": "Each matrix entry is the integer cast of the ordinary binary digit sum at the natural index i.val + j.val.",
+      "dependencies": "Mathlib provides Fin, the natural-to-integer coercion, and Matrix.det for square matrices over the integers.",
+      "hypotheses": "The determinant is used at positive orders because every natural sequence index enters as order n + 1.",
+      "nonvacuity": "Every positive integer order occurs once as n + 1, starting with order one at n = 0.",
+      "quantifiers": "At each positive order m the two index ranges are independently Fin m and hence precisely 0 ≤ i,j < m.",
+      "scope_and_credit": "The matrix and determinant are those of Sobolewski and Ulas, Section 1.1, at t = 1 where all entries are integers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The stated range holds even for negative determinants. For k = 1 it is the alphabet zero and one.",
+      "clause": "indices-and-remainders",
+      "conclusion": "The output belongs to the finite integer alphabet from zero to 2 raised to k minus one.",
+      "definitions": "Integer Euclidean remainder by the positive divisor 2 raised to k gives the selected representative of each residue class.",
+      "dependencies": "The operation uses Mathlib integer remainder and the integer power operation with natural exponent.",
+      "hypotheses": "The natural kernel indices e and r supply their lower bounds, and the outer guard enforces positivity of k.",
+      "nonvacuity": "The modulus is positive and the determinant is defined at each n, including the least index n = 0.",
+      "quantifiers": "The natural sequence index n includes zero. Both the used order n + 1 and the exponent k are positive.",
+      "scope_and_credit": "Canonical representatives unpack the modulo operation in Question 4.15 and preserve the original finite-alphabet question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sequence starts at order one. For k = 1, Corollary 4.14 gives the sequence n modulo two.",
+      "clause": "automaticity-for-every-power-of-two",
+      "conclusion": "The target fixes the affirmative proposition. A disproof gives one positive exponent whose two-kernel is infinite.",
+      "definitions": "The target instantiates the finite two-kernel predicate with the sequence of integer order-n-plus-one determinants reduced modulo 2 raised to k.",
+      "dependencies": "The finite-kernel characterization of automatic sequences applies to the finite alphabet for each fixed exponent.",
+      "hypotheses": "The guard excludes k = 0. There is no additional domain restriction or assumption on the residue sequence.",
+      "nonvacuity": "Every positive exponent is admissible, including arbitrarily large exponents, so the implication is required on that whole range.",
+      "quantifiers": "The binder over natural k guarded by 1 ≤ k represents every positive exponent, and n ranges over all naturals.",
+      "scope_and_credit": "Sobolewski and Ulas posed the question in Section 4.6, page 25. Their reported state counts on page 26 are experimental.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At e = 0 the sole offset r = 0 gives the full original sequence, including index n = 0.",
+      "clause": "finite-two-kernel",
+      "conclusion": "Set.Finite asks for finitely many distinct subsequences, which characterizes 2-automaticity for this finite alphabet.",
+      "definitions": "An element is the entire function n ↦ a(2 ^ e * n + r). Function equality identifies duplicate subsequences.",
+      "dependencies": "Mathlib Set.Finite and function equality encode the kernel. The mathematical correspondence uses the finite-kernel characterization.",
+      "hypotheses": "Naturality enforces the lower bounds, and the strict bound on r gives precisely the admissible offsets.",
+      "nonvacuity": "The kernel always contains the original sequence. Finiteness concerns the joint set of subsequences over all depths.",
+      "quantifiers": "For a fixed sequence the set includes every natural e and offset r with r < 2 ^ e, with n ranging over all naturals.",
+      "scope_and_credit": "The formulation expresses the paper’s automaticity question for each k without adding a frequency or uniform state-bound condition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e494d50caa1960686ace68cf5f161f1aa59ea7d994850a1075574f6b8676e8f0",
+  "repository": "lean4human/L4H-20261209-153835-6F9B-SobolewskiUlasHankelQuestion415",
+  "reviewer_operation": "site-review-xv7LeuTSOr-qLDC_Ambxh3A--ZjD62fUN19pZAsAQIU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the definitions in Section 1.1 on pages 2–3, the full Question 4.15 on page 25, and the experiments on page 26. The frozen statement includes the complete ordinary digit-sum and determinant definitions, all natural sequence indices and positive exponents, the specified residues, and all dilations and offsets needed for finite two-kernel. The parity result settles exponent one. The experimental frequency observation is outside the question.",
+  "source_digest": "82f754fbbae7d662139329872dac6802605071c220dd263f7f168d7b41c2a2f5",
+  "target_id": "proposition"
+}
